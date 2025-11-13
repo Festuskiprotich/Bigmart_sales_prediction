@@ -1,0 +1,113 @@
+# BigMart Sales Prediction
+
+A machine learning project to predict sales for BigMart outlets using Linear Regression.
+
+## Project Overview
+
+This project analyzes BigMart sales data and builds a predictive model to forecast item outlet sales based on various features like item type, outlet type, location, and other attributes.
+
+## Files
+
+- `bigmart_sales.py` - Main training script that loads data, performs EDA, trains the model
+- `prediction_sales.py` - Prediction script that loads the trained model and generates predictions
+- `Train.csv` - Training dataset
+- `Test.csv` - Test dataset
+- `big_mart.pkl` - Saved trained model (generated after running bigmart_sales.py)
+- `Prediction.csv` - Output predictions (generated after running prediction_sales.py)
+
+## Data Cleaning Steps
+
+### 1. Handling Missing Values
+
+**Item_Weight:**
+- Missing values are filled with the mean of all Item_Weight values
+- Applied to both training and test datasets
+
+**Outlet_Size:**
+- Missing values are filled with the mode (most frequent value)
+- Applied to both training and test datasets
+
+### 2. Data Type Conversion
+
+**Numeric Columns:**
+- Item_Weight, Item_Visibility, Item_MRP, Outlet_Establishment_Year
+- String values are converted to float using `pd.to_numeric()`
+- Invalid values are coerced to NaN and then handled
+
+**Categorical Columns:**
+- Item_Fat_Content, Item_Type, Outlet_Identifier, Outlet_Size, Outlet_Location_Type, Outlet_Type
+- All values are converted to string type before encoding
+- Encoded using LabelEncoder to convert to numeric values
+
+### 3. Encoding Strategy
+
+- Train and test datasets are combined before fitting the encoder
+- This ensures all possible values are included in the encoding
+- Prevents errors when test data contains unseen categories
+- Each categorical column gets its own LabelEncoder instance
+
+## Usage
+
+### 1. Train the Model
+
+Run the training script to perform exploratory data analysis and train the model:
+
+```bash
+python bigmart_sales.py
+```
+
+This will:
+- Load and explore the training data
+- Handle missing values
+- Generate visualizations
+- Encode categorical variables
+- Train a Linear Regression model
+- Save the model as `big_mart.pkl`
+
+### 2. Generate Predictions
+
+Run the prediction script to generate sales predictions for the test dataset:
+
+```bash
+python prediction_sales.py
+```
+
+This will:
+- Load the trained model (or train a new one if not found)
+- Load and preprocess the test data
+- Convert string values to appropriate types
+- Encode categorical variables
+- Generate predictions
+- Save results to `Prediction.csv`
+
+## Features
+
+### Data Preprocessing
+- Handles missing values in Item_Weight and Outlet_Size
+- Converts string values to numeric types where appropriate
+- Encodes categorical variables using LabelEncoder
+
+### Categorical Columns
+- Item_Fat_Content
+- Item_Type
+- Outlet_Identifier
+- Outlet_Size
+- Outlet_Location_Type
+- Outlet_Type
+
+### Numeric Columns
+- Item_Weight
+- Item_Visibility
+- Item_MRP
+- Outlet_Establishment_Year
+
+## Model Performance
+
+The model performance metrics (R² Score and RMSE) are displayed after training.
+
+## Output
+
+The prediction script generates `Prediction.csv` with three columns:
+- Item_Identifier
+- Outlet_Identifier
+- Item_Outlet_Sales (predicted values)
